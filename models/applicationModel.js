@@ -1,0 +1,77 @@
+import { DataTypes, Model } from 'sequelize';
+import sequelize from '../config/database.js';
+
+class Application extends Model {}
+
+Application.init({
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true
+  },
+  applicationReferenceId: { type: DataTypes.STRING, unique: true },
+  applicationDate: { type: DataTypes.DATE },
+  applicationRefBy: { type: DataTypes.STRING },
+  applicantClass: { type: DataTypes.STRING },
+  firstName: { type: DataTypes.STRING },
+  middleName: { type: DataTypes.STRING },
+  lastName: { type: DataTypes.STRING },
+  dob: { type: DataTypes.DATEONLY },
+  age: { type: DataTypes.INTEGER },
+  gender: { type: DataTypes.STRING },
+  aadharNumber: { type: DataTypes.STRING },
+  panCardNumber: { type: DataTypes.STRING },
+  mobileNumber: { type: DataTypes.STRING },
+  emailId: { type: DataTypes.STRING, validate: { isEmail: true } },
+  maritalStatus: { type: DataTypes.STRING },
+  spouseName: { type: DataTypes.STRING },
+  motherName: { type: DataTypes.STRING },
+  education: { type: DataTypes.STRING },
+  occupation: { type: DataTypes.STRING },
+  currentAddress: { type: DataTypes.TEXT },
+  currentPincode: { type: DataTypes.STRING },
+  currentState: { type: DataTypes.STRING },
+  currentDistrict: { type: DataTypes.STRING },
+  currentCity: { type: DataTypes.STRING },
+  currentLocality: { type: DataTypes.STRING },
+  currentLandmark: { type: DataTypes.STRING },
+  currentLatitude: { type: DataTypes.STRING },
+  currentLongitude: { type: DataTypes.STRING },
+  permanentAddress: { type: DataTypes.TEXT },
+  permanentPincode: { type: DataTypes.STRING },
+  permanentState: { type: DataTypes.STRING },
+  permanentDistrict: { type: DataTypes.STRING },
+  permanentCity: { type: DataTypes.STRING },
+  permanentLocality: { type: DataTypes.STRING },
+  permanentLandmark: { type: DataTypes.STRING },
+  permanentLatitude: { type: DataTypes.STRING },
+  permanentLongitude: { type: DataTypes.STRING },
+  bankName: { type: DataTypes.STRING },
+  accountHolderName: { type: DataTypes.STRING },
+  bankAccountNumber: { type: DataTypes.STRING },
+  ifscCode: { type: DataTypes.STRING },
+  branchName: { type: DataTypes.STRING },
+  accountType: { type: DataTypes.STRING },
+  kycPanNumber: { type: DataTypes.STRING },
+  kycAadharNumber: { type: DataTypes.STRING },
+  kycElecBillNumber: { type: DataTypes.STRING },
+  kycShopActNumber: { type: DataTypes.STRING },
+  sectionStatuses: { type: DataTypes.JSON },
+  anyReason: { type: DataTypes.STRING },
+  finalDecision: { type: DataTypes.STRING },
+  authSignature: { type: DataTypes.STRING },
+  digitalOTP: { type: DataTypes.STRING },
+  lgCode: { type: DataTypes.STRING },
+  lcCode: { type: DataTypes.STRING },
+  authPersonName: { type: DataTypes.STRING },
+  designation: { type: DataTypes.STRING },
+  employeeId: { type: DataTypes.STRING },
+  approvalDate: { type: DataTypes.DATE },
+}, {
+  sequelize,
+  modelName: 'Application',
+  timestamps: true 
+});
+
+export default Application;
+
